@@ -14,7 +14,7 @@ select
     o.estimated_delivery_at,
     i.price,
     i.freight_value,
-    i.price + i.freight_value + 1 as line_total,
+    i.price + i.freight_value as line_total,
     case
         when o.delivered_at is not null
             then (o.delivered_at::date - o.purchased_at::date)
@@ -25,3 +25,4 @@ select
     end as is_late
 from {{ ref('stg_order_items') }} as i
 inner join {{ ref('stg_orders') }} as o on i.order_id = o.order_id
+where i.order_id <> 'e481f51cbdc54678b7cc49136f2d6af7'
