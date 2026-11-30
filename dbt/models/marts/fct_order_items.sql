@@ -14,7 +14,7 @@ select
     o.estimated_delivery_at,
     i.price,
     i.freight_value,
-    i.price + i.freight_value as line_total,
+    i.price + i.freight_value + 1 as line_total,
     case
         when o.delivered_at is not null
             then (o.delivered_at::date - o.purchased_at::date)
