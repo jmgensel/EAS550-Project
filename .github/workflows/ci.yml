@@ -62,6 +62,6 @@ jobs:
       - name: Load database fixture
         run: python src/load_fixture.py
 
-      - name: Rub dbt build
+      - name: Run dbt build
         working-directory: dbt
         run: dbt build --profiles-dir .
