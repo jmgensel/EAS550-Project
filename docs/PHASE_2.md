@@ -20,3 +20,26 @@
 ## Performance
 - Results of performance testing in /docs/performance_evaluation.md
 - Fixture used for performance testing found in /fixtures/large
+
+# Responsibilities
+Here is the exact agreement on split of responsibility we agreed on:
+
+### Hanu
+- Configure dbt sources.
+- Create staging models.
+- Design fact and dimension tables.
+- Define grain, measures, and join paths.
+- Create star-schema diagram.
+- Implement six dbt tests.
+- Write three analytical SQL queries.
+- Document models and columns.
+
+### Matt
+- Configure isolated PostgreSQL for CI.
+- Configure GitHub Actions.
+- Implement SQL linting.
+- Load representative fixture data.
+- Run dbt build in CI.
+- Capture passing CI evidence.
+- Demonstrate a failing dbt test with invalid data.
+- Perform EXPLAIN and performance comparisons.
