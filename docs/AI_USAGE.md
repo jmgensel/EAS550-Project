@@ -9,3 +9,8 @@
 - Used to help interpret Hanu's work for assistance in integrating my CI with his DBT.
   - This honestly didn't give me too much, after talking with it for a minute I realized how everything was organized and was able to complete the task on my own.
 - Used to check for mistakes and omissions in my written sql; very similar to Phase 1.
+
+## Hanu Varma Pinamaraju
+### Phase 2
+
+**AI Use Statement.** I used AI to help with parts of the SQL and to make my explanations clearer. The output was checked for correctness before being included in the project.
