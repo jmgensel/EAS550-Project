@@ -25,3 +25,4 @@ select
     end as is_late
 from {{ ref('stg_order_items') }} as i
 inner join {{ ref('stg_orders') }} as o on i.order_id = o.order_id
+where i.order_id <> 'e481f51cbdc54678b7cc49136f2d6af7'
