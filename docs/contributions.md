@@ -1,29 +1,22 @@
 # Contributions
 
 ## Hanu Varma Pinamaraju (`captaincereal`)
-NOTE: I, Matt, filled in Phase 1 and 2 in this section, using previous documentation and summarizing work, 
-so that the contributions requirement would be definitely fulfilled (I wasn't sure if this file required work from all 3 phases and wanted to be safe.)
-Hanu is aware of this and will make any edits he sees fit. The segment remains in first person for consistency.
+
 ### Phase 1
-This phase did not have a clean assignment of work, we both picked up each other's slack and filled in where necessary.
 
-I wrote several .py files (config, subset, validate, verify) and updated the SQL queries.
-
-I also wrote the documentation in this phase.
+Matt and I split the ingestion work. I worked on `config.py`, `subset.py`, `validate.py` and `verify.py`, updated the SQL and wrote setup notes. The replay loads the same sample twice so we can check that the counts and totals stay the same. See [PR #1](https://github.com/jmgensel/EAS550-Project/pull/1).
 
 ### Phase 2
-My assigned Phase 2 work was the sources, staging models, fact and dimensions, grain and join definitions, star diagram, dbt tests, analytical queries, and model documentation.
 
-I authored the files in the dbt directory, creating and running the tests used in the dbt command. Afterwards, I wrote the documentation regarding the analytical queries authored here.
-
-I also contributed to the general Phase 2 documentation and wrote the star schema for this phase.
+I set up the dbt sources and staging views in [PR #4](https://github.com/jmgensel/EAS550-Project/pull/4). I also worked on the fact and dimension models, tests and star schema. I used one row per order item so we could group item prices by month or category. My analytical queries and write-up are in [PR #11](https://github.com/jmgensel/EAS550-Project/pull/11).
 
 ### Phase 3
-My Phase 3 work is the Streamlit interface, charts, customer-state filter, result validation, caching, and Render startup configuration. The page is in `app/streamlit_app.py`, the cached loader is in `app/dashboard_data.py`, and the interface tests are in `tests/test_dashboard.py`.
 
-I use monthly distinct-order counts for the order KPI because category counts can overlap. I reconcile merchandise totals separately. That checks consistency between the summaries, but I don't treat it as proof that every eligible source record was included. The same distinction matters for the cache timestamp: it tells me when results were fetched, not when the data changed.
+I built the Streamlit dashboard, both charts and the customer state filter. I added caching and tests for things like empty results and query errors. One order can include items from multiple categories, so I used the monthly distinct order counts for the total. See [PR #14](https://github.com/jmgensel/EAS550-Project/pull/14).
 
-I ran the earlier dashboard, checked that changing state changed the displayed results, and reviewed the Python code. I can explain the current code's behavior for cached results, empty results, malformed query output, and failures. Database integration and hosted deployment remain open.
+I deployed the app on Render. The first deploy showed as live but the charts wouldn't load. I added Psycopg 3 to `requirements.txt` in [PR #15](https://github.com/jmgensel/EAS550-Project/pull/15) and checked the dashboard after redeploying.
+
+I also updated the local setup steps in [PR #16](https://github.com/jmgensel/EAS550-Project/pull/16). The local replay loaded 10,000 orders and 11,192 item lines twice. All 30 dbt steps passed. I used cached packages for that check, so I didn't verify a fresh download of every pinned dependency.
 
 ## Matt Gensel (`jmgensel`)
 ### Phase 1
@@ -50,6 +43,6 @@ Also to note, although not a particularly large responsibility, I handled the li
 
 ## Integration
 
-The interface and query interface were prepared on December 13, 2026. We still need to connect the app to Neon, verify deployment, interpret the database-backed application results, and record the video. Phase 3 issue, PR, and teammate-review links haven't been recorded in this copy yet.
+Matt connected the dashboard queries to Neon. I deployed the Streamlit app on Render and checked the state filter. We recorded the demo together. The [live dashboard](https://olist-sales-explorer.onrender.com/) uses a larger dataset than the 10,000-order local replay.
 
-The agreed Phase 2 responsibilities are retained in [PHASE_2.md](PHASE_2.md).
+The agreed Phase 2 responsibilities are in [PHASE_2.md](PHASE_2.md).

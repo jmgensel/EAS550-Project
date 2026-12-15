@@ -18,7 +18,7 @@ To run Streamlit on your computer against Neon, follow [Install](#install) and [
 
 The input is the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The five CSVs in `data/` are included for local reproduction. Their versions, row counts, and checksums are recorded in [the source manifest](docs/source_manifest.json), with [the local input check](evidence/source-checks.json) confirming this copy. Raw data stays excluded from new Git additions.
 
-The loader selects the earliest 10,000 orders by purchase time, with `order_id` breaking ties. It retains their item lines and referenced customers, products, and sellers. The source tables are in `public`. dbt builds `analytics_staging` views and `analytics_marts` tables.
+The local replay selects the earliest 10,000 orders by purchase time, with `order_id` breaking ties. It retains their item lines and referenced customers, products, and sellers. The source tables are in `public`. dbt builds `analytics_staging` views and `analytics_marts` tables.
 
 - [Source ERD](docs/erd.md) and [relational design](docs/design_note.md)
 - [Star schema](docs/star_schema.md) and [application architecture](docs/architecture.md)
@@ -148,7 +148,7 @@ Run the interface tests separately:
 
 The interface tests use controlled query results. They don't verify PostgreSQL or deployment. The [local review record](evidence/final-review.json) separately records a full ingestion replay, dbt builds on both fixtures and the full sample, SQL linting, and analytical SQL execution in isolated PostgreSQL. [The replay output](evidence/review-replay.json), [query results](evidence/analytical-results.json), and [raw performance plans](evidence/performance-review.json) retain the evidence.
 
-Database CI loads a small fixture into isolated PostgreSQL and runs SQLFluff and dbt. Dashboard UI checks the interface. New changes still need a passing GitHub run for the submitted commit.
+Database CI loads a small fixture into isolated PostgreSQL and runs SQLFluff and dbt. Dashboard UI checks the interface. Both checks passed on the [v1.0.0 submission](https://github.com/jmgensel/EAS550-Project/tree/v1.0.0). See [Database CI](https://github.com/jmgensel/EAS550-Project/actions/runs/49642613852) and [Dashboard UI](https://github.com/jmgensel/EAS550-Project/actions/runs/49642613699).
 
 ## Interpreting the dashboard
 
@@ -156,8 +156,13 @@ Item value means the sum of item prices in BRL, excluding freight, canceled orde
 
 Orders without item lines don't enter the fact table. The sample is chronological, and the last month is incomplete. A higher monthly total doesn't establish growth across the full Olist business.
 
-See [the dashboard notes](docs/dashboard.md) for the checks and startup configuration.
+We used the dashboard to see how monthly item value varies by customer state and which product categories contribute the most in each state.
 
-Analytical Questions answered by the dashboard:
-- How does merchandise value change over time, and how does it vary by customer state?
-- Which product categories contribute the most merchandise value?
+### What we saw on the hosted dashboard
+
+The hosted database covers more orders than the local replay. The first visit may take a minute if Render needs to restart the app.
+
+- Across all states we saw 98,199 orders with items worth R$13,494,400.74. Filtering by the customer's state to São Paulo (SP) gave 41,125 orders worth R$5,163,867.22, about 38% of the total item value.
+- Health and beauty (`beleza_saude`) led across all states. In SP, bed, table and bath (`cama_mesa_banho`) came first. In Acre (AC), sports and leisure (`esporte_lazer`) came first, but AC only had 81 orders with items.
+
+The Brightspace ZIP includes the overview, SP, AC and aggregate table screenshots in `screenshots/`. The [contributions](docs/contributions.md) cover our roles across all three phases.

@@ -39,13 +39,14 @@ One consideration was preserving the item-level grain of the fact table when joi
 
 I used ChatGPT and OpenAI Codex to assist with developing the Streamlit dashboard, troubleshooting errors, preparing automated interface tests, reviewing my implementation against the Phase 3 requirements, and documenting the application. This included the monthly merchandise value line chart, product-category bar chart, customer-state filter, KPI calculations, caching, and Render configuration.
 
-
+I also used ChatGPT and Codex to help with the video script, check the Render error, edit my contribution notes and organize the submission. The first deployment started but the charts failed. After adding Psycopg 3 and redeploying, I checked that the dashboard loaded and that changing the state changed the results. The local database replay and dbt checks ran with cached packages.
 
 I developed the dashboard against a documented query interface so that the frontend and database components could be developed independently. Controlled query results were used to test the interface before database integration.
 
 One issue I considered was how to calculate the total number of orders without double counting. An order can contain products from multiple categories, so adding category-level order counts could overstate the total. The dashboard uses monthly distinct-order counts instead and separately checks that the monthly and category merchandise totals agree.
 
 The automated interface tests cover filter changes, cache reuse, empty results, invalid query output, and simulated database failures. All 15 interface tests passed during the December 13 review. These tests evaluate the dashboard's behavior using controlled query results.
+
 Representative prompt summaries
 
 * Help me design a repeatable ingestion process for a chronological subset of Olist orders while preserving the relationships between tables.
